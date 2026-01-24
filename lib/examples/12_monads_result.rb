@@ -25,15 +25,19 @@ end
 
 service = UserService.new
 
-# Pattern matching on results
+# Pattern matching on results (Ruby 3.0+ syntax shown in comment)
+# case result
+# in Success(user) then puts "Found: #{user[:name]}"
+# in Failure(:not_found) then puts "User not found"
+# end
+
 result = service.find(1)
-case result
-in Success(user)
-  puts "Found: #{user[:name]}"
-in Failure(:not_found)
+if result.success?
+  puts "Found: #{result.value![:name]}"
+elsif result.failure == :not_found
   puts "User not found"
-in Failure(error)
-  puts "Error: #{error}"
+else
+  puts "Error: #{result.failure}"
 end
 
 # Method chaining

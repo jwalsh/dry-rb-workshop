@@ -1,5 +1,6 @@
 # [[file:../../../dry-rb-workshop.org::*Try Monad][Try Monad:1]]
 require_relative "../workshop"
+require "json"
 
 class JsonParser
   include Dry::Monads[:try, :result]
@@ -24,7 +25,6 @@ class JsonParser
   end
 end
 
-require "json"
 parser = JsonParser.new
 
 # Successful parse

@@ -19,7 +19,9 @@ Import = Dry::AutoInject(Container)
 
 # Stub implementations
 class SimpleUserRepo
-  def find(id) = id > 0 ? { id: id, email: "user#{id}@example.com" } : nil
+  def find(id)
+    id > 0 ? { id: id, email: "user#{id}@example.com" } : nil
+  end
 end
 
 class SimpleEmailService
@@ -52,7 +54,10 @@ service.notify_user(42, "Hello from dry-rb!")
 
 # Override dependencies for testing
 class FakeEmailService
-  def send(**) = puts "  [Fake] Email suppressed"; true
+  def send(**)
+    puts "  [Fake] Email suppressed"
+    true
+  end
 end
 
 test_service = NotificationService.new(email_service: FakeEmailService.new)

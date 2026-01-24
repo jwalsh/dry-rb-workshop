@@ -1,6 +1,8 @@
 # [[file:../dry-rb-workshop.org::*Workshop Setup][Workshop Setup:1]]
 source "https://rubygems.org"
 
+ruby ">= 2.7"
+
 gem "dry-types", "~> 1.7"
 gem "dry-struct", "~> 1.6"
 gem "dry-validation", "~> 1.10"

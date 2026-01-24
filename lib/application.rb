@@ -1,5 +1,7 @@
 # [[file:../../dry-rb-workshop.org::*Complete Application Example][Complete Application Example:1]]
 require_relative "workshop"
+require "securerandom"
+require "bigdecimal"
 
 # ============================================================
 # TYPES
@@ -145,7 +147,6 @@ class PlaceOrder
   end
 
   def build_order(input)
-    require "securerandom"
     items = input[:items].map { |i| OrderItem.new(i) }
     order = Order.new(
       id: SecureRandom.uuid,
@@ -184,9 +185,6 @@ end
 # DEMO
 # ============================================================
 if __FILE__ == $0
-  require "securerandom"
-  require "bigdecimal"
-
   puts "=" * 60
   puts "dry-rb Complete Application Demo"
   puts "=" * 60

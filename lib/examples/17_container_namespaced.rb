@@ -16,10 +16,29 @@ class ServiceContainer
 end
 
 # Stub classes for example
-class UserRepository; def find(id) = { id: id, name: "User#{id}" }; end
-class OrderRepository; def find(id) = { id: id, total: 99.99 }; end
-class AuthService; def authenticate(token) = token == "valid"; end
-class PaymentService; def charge(amount) = { success: true, amount: amount }; end
+class UserRepository
+  def find(id)
+    { id: id, name: "User#{id}" }
+  end
+end
+
+class OrderRepository
+  def find(id)
+    { id: id, total: 99.99 }
+  end
+end
+
+class AuthService
+  def authenticate(token)
+    token == "valid"
+  end
+end
+
+class PaymentService
+  def charge(amount)
+    { success: true, amount: amount }
+  end
+end
 
 # Resolve with dot notation
 user_repo = ServiceContainer["repositories.users"]

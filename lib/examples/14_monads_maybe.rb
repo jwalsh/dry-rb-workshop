@@ -46,11 +46,16 @@ puts "port_string => #{port_string.value_or('No port')}"
 cache = config.get("cache")
 puts "cache.none? => #{cache.none?}"  # true, because value is nil
 
-# Pattern matching
-case config.get("database", "host")
-in Dry::Monads::Some(value)
-  puts "Got host: #{value}"
-in Dry::Monads::None
+# Pattern matching (Ruby 3.0+ syntax shown in comment)
+# case config.get("database", "host")
+# in Dry::Monads::Some(value) then puts "Got host: #{value}"
+# in Dry::Monads::None then puts "No host configured"
+# end
+
+host_maybe = config.get("database", "host")
+if host_maybe.some?
+  puts "Got host: #{host_maybe.value!}"
+else
   puts "No host configured"
 end
 # Maybe Monad:1 ends here
